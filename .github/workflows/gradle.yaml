@@ -8,6 +8,8 @@ on:
     paths-ignore:
       - '**/*.md'
 
+permissions: {}
+
 # First build on Linux and Windows with JDK 25
 # Then run tests with various Gradle and JDK versions
 jobs:
@@ -15,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -42,6 +46,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -75,6 +81,8 @@ jobs:
         gradle: [ '9.8.2', '9.7.1', '9.6.1', '9.5.1', '9.4.1', '9.3.1', '8.14.8' ]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -113,6 +121,8 @@ jobs:
         java: [ 17, 21 ]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
